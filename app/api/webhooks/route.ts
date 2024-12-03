@@ -34,9 +34,9 @@ export async function POST(
     try {
       if (!sig || !webhookSecret) return;
       event = stripe.webhooks.constructEvent(body, sig, webhookSecret);
-    } catch (err: any) {
-      console.log(`❌ Error message: ${err.message}`);
-      return new NextResponse(`Webhook Error: ${err.message}`, { status: 400 });
+    } catch (err: unknown) {
+      console.error(`❌ Error message: ${err instanceof Error ? err.message : String(err)}`);
+      return new NextResponse(`Webhook Error: ${err instanceof Error ? err.message : 'Unknown error'}`, { status: 400 });
     }
 
   if (relevantEvents.has(event.type)) {
@@ -75,8 +75,8 @@ export async function POST(
         default:
           throw new Error('Unhandled relevant event!');
       }
-    } catch (error) {
-      console.log(error);
+    } catch (error: unknown) {
+      console.error(error);
       return new NextResponse('Webhook error: "Webhook handler failed. View logs."', { status: 400 });
     }
   }
