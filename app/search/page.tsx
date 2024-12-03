@@ -1,18 +1,20 @@
 import getSongsByTitle from "@/actions/getSongsByTitle";
 import SearchInput from "@/components/SearchInput";
 import Header from "@/components/Header";
-
 import SearchContent from "./components/SearchContent";
+
+// Import the Song type (assumes you have this defined)
+import { Song } from "@/types";
 
 export const revalidate = 0;
 
 interface SearchProps {
-  searchParams: { title: string };
-  songs: any; // replace 'any' with the actual type returned by getSongsByTitle
-};
+  searchParams: { title?: string };
+}
 
 const Search = async ({ searchParams }: SearchProps) => {
-  const songs = await getSongsByTitle(searchParams.title);
+  // Use optional chaining and provide a fallback empty string
+  const songs: Song[] = await getSongsByTitle(searchParams.title || '');
 
   return (
     <div 
