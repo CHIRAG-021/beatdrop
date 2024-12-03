@@ -9,8 +9,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        emerald: {
+          800: '#046c4f',  // Custom emerald color
+        },
       },
     },
   },
