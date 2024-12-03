@@ -1,18 +1,24 @@
 import getSongsByTitle from "@/actions/getSongsByTitle";
 import SearchInput from "@/components/SearchInput";
 import Header from "@/components/Header";
-
 import SearchContent from "./components/SearchContent";
+import { Metadata } from "next";
 
 export const revalidate = 0;
 
-interface SearchProps {
-  searchParams: { title: string }
+export const metadata: Metadata = {
+  title: 'Search',
 };
 
-const Search = async ({ searchParams }: SearchProps) => {
-  const songs = await getSongsByTitle(searchParams.title);
+interface SearchProps {
+  searchParams: {
+    title?: string;
+  };
+}
 
+const Search = async ({ searchParams }: SearchProps) => {
+  const songs = await getSongsByTitle(searchParams.title || '');
+  
   return (
     <div 
       className="
