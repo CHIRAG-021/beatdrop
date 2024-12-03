@@ -1,8 +1,8 @@
+import { Metadata } from "next";
 import getSongsByTitle from "@/actions/getSongsByTitle";
 import SearchInput from "@/components/SearchInput";
 import Header from "@/components/Header";
 import SearchContent from "./components/SearchContent";
-import { Metadata } from "next";
 
 export const revalidate = 0;
 
@@ -10,14 +10,13 @@ export const metadata: Metadata = {
   title: 'Search',
 };
 
-interface SearchProps {
-  searchParams: {
-    title?: string;
-  };
-}
-
-const Search = async ({ searchParams }: SearchProps) => {
-  const songs = await getSongsByTitle(searchParams.title || '');
+export default async function Search({
+  searchParams,
+}: {
+  searchParams: { [key: string]: string | string[] | undefined };
+}) {
+  const title = searchParams.title as string | undefined;
+  const songs = await getSongsByTitle(title || '');
   
   return (
     <div 
@@ -42,5 +41,3 @@ const Search = async ({ searchParams }: SearchProps) => {
     </div>
   );
 }
-
-export default Search;
