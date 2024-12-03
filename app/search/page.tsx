@@ -7,11 +7,13 @@ import SearchContent from "./components/SearchContent";
 export const revalidate = 0;
 
 interface SearchProps {
-  searchParams: { title: string }
-};
+    searchParams: Promise<{ title: string }>;
+  }
+  
 
-const Search = async ({ searchParams }: SearchProps) => {
-  const songs = await getSongsByTitle(searchParams.title);
+  const Search = async ({ searchParams }: SearchProps) => {
+    const resolvedParams = await searchParams; // Resolve the Promise
+    const songs = await getSongsByTitle(resolvedParams.title)
 
   return (
     <div 
