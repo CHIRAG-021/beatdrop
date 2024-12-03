@@ -7,7 +7,8 @@ import SearchContent from "./components/SearchContent";
 export const revalidate = 0;
 
 interface SearchProps {
-  searchParams: { title: string }
+  searchParams: { title: string };
+  songs: any; // replace 'any' with the actual type returned by getSongsByTitle
 };
 
 const Search = async ({ searchParams }: SearchProps) => {
