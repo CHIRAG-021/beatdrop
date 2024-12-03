@@ -1,23 +1,18 @@
-import { Metadata } from "next";
 import getSongsByTitle from "@/actions/getSongsByTitle";
 import SearchInput from "@/components/SearchInput";
 import Header from "@/components/Header";
+
 import SearchContent from "./components/SearchContent";
 
 export const revalidate = 0;
 
-export const metadata: Metadata = {
-  title: 'Search',
+interface SearchProps {
+  searchParams: { title: string }
 };
 
-export default async function Search({
-  searchParams,
-}: {
-  searchParams: { [key: string]: string | string[] | undefined };
-}) {
-  const title = searchParams.title as string | undefined;
-  const songs = await getSongsByTitle(title || '');
-  
+const Search = async ({ searchParams }: SearchProps) => {
+  const songs = await getSongsByTitle(searchParams.title);
+
   return (
     <div 
       className="
@@ -41,3 +36,5 @@ export default async function Search({
     </div>
   );
 }
+
+export default Search;
